@@ -16,9 +16,9 @@ bluebuild generate-iso --iso-name iris recipe recipes/iris.yml
 
 ## rebase
 ```bash
-bootc switch ghcr.io/<user>/iris:latest
+bootc switch ghcr.io/voxaloo/iris:latest
 systemctl reboot
-bootc switch --enforce-container-sigpolicy ghcr.io/<user>/iris:latest
+bootc switch --enforce-container-sigpolicy ghcr.io/voxaloo/iris:latest
 systemctl reboot
 ```
 
