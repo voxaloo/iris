@@ -94,5 +94,3 @@ modules:
       - Spotify: com.spotify.Client
 
   - type: justfiles
-    include:
-      - files/justfiles
