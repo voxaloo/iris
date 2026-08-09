@@ -1,0 +1,18 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+name: iris-smol
+description: Iris Smol
+alt-tags:
+  - latest
+base-image: ghcr.io/ublue-os/base-main
+image-version: latest
+platforms:
+  - linux/amd64
+
+modules:
+  - from-file: common-base-smol.yml
+  - from-file: common-flatpaks-smol.yml
+  - type: os-release
+    properties:
+      PRETTY_NAME: Iris Smol
+  - type: signing

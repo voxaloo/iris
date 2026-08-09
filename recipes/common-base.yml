@@ -1,0 +1,99 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+modules:
+  - type: bling
+    install:
+      - dconf-update-service
+
+  - type: files
+    files:
+      - source: system
+        destination: /
+
+  - type: dnf
+    group-install:
+      with-optional: true
+      packages:
+        - xfce-desktop-environment
+    install:
+      packages:
+        - xfce4-whiskermenu-plugin
+        - xfce4-panel-profiles
+        - xfce4-pulseaudio-plugin
+        - xfce4-screensaver
+        - xfce4-terminal
+        - xfce4-appfinder
+        - thunar-archive-plugin
+        - thunar-media-tags-plugin
+        - mousepad
+        - ristretto
+        - catfish
+        - gigolo
+        - file-roller
+        - lightdm
+        - lightdm-gtk-greeter
+        - lightdm-gtk-greeter-settings
+        - pipewire
+        - pipewire-pulseaudio
+        - wireplumber
+        - pipewire-alsa
+        - network-manager-applet
+        - blueman
+        - xdg-desktop-portal
+        - xdg-desktop-portal-gtk
+        - xdg-user-dirs-gtk
+        - papirus-icon-theme
+        - gtk2-engines
+        - gsettings-backends
+        - btop
+        - fastfetch
+        - distrobox
+        - gnome-boxes
+        - gvfs
+        - gvfs-mtp
+        - udisks2
+        - make
+        - git
+        - txt2man
+      exclude:
+        - gnome-software
+        - gnome-terminal
+
+  - type: fonts
+    fonts:
+      nerd-fonts:
+        - JetBrainsMono
+        - FiraCode
+        - Hack
+        - NerdFontsSymbolsOnly
+      google-fonts:
+        - Roboto
+        - Inter
+
+  - type: script
+    scripts:
+      - install-chicago95.sh
+
+  - type: systemd
+    system:
+      enabled:
+        - lightdm.service
+        - NetworkManager.service
+        - bluetooth.service
+
+  - type: yafti
+    custom-flatpaks:
+      - Helium: net.imput.helium
+      - Flatseal: com.github.tchx84.Flatseal
+      - Warehouse: io.github.flattool.Warehouse
+      - MissionCenter: io.missioncenter.MissionCenter
+      - VLC: org.videolan.VLC
+      - LibreOffice: org.libreoffice.LibreOffice
+      - GIMP: org.gimp.GIMP
+      - Inkscape: org.inkscape.Inkscape
+      - OBS: com.obsproject.Studio
+      - Spotify: com.spotify.Client
+
+  - type: justfiles
+    include:
+      - files/justfiles

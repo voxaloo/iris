@@ -1,0 +1,54 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+modules:
+  - type: bling
+    install:
+      - dconf-update-service
+
+  - type: dnf
+    group-install:
+      with-optional: true
+      packages:
+        - xfce-desktop-environment
+    install:
+      packages:
+        - xfce4-terminal
+        - xfce4-whiskermenu-plugin
+        - xfce4-panel-profiles
+        - thunar-archive-plugin
+        - mousepad
+        - ristretto
+        - file-roller
+        - lightdm
+        - lightdm-gtk-greeter
+        - pipewire
+        - pipewire-pulseaudio
+        - wireplumber
+        - network-manager-applet
+        - xdg-desktop-portal
+        - xdg-desktop-portal-gtk
+        - gtk2-engines
+        - gvfs
+        - udisks2
+        - make
+        - git
+        - txt2man
+      exclude:
+        - gnome-software
+        - gnome-terminal
+        - firefox
+        - firefox-langpacks
+
+  - type: script
+    scripts:
+      - install-chicago95.sh
+
+  - type: systemd
+    system:
+      enabled:
+        - lightdm.service
+        - NetworkManager.service
+
+  - type: justfiles
+    include:
+      - files/justfiles
