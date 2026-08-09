@@ -26,8 +26,6 @@ jobs:
         recipe:
           - iris.yml
           - iris-nvidia.yml
-          - iris-smol.yml
-          - iris-smol-nvidia.yml
     steps:
       - name: Build Custom Image
         uses: blue-build/github-action@v1.11
