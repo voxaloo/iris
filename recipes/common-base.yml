@@ -44,7 +44,6 @@ modules:
         - xdg-user-dirs-gtk
         - papirus-icon-theme
         - gtk2-engines
-        - gsettings-backends
         - btop
         - fastfetch
         - distrobox

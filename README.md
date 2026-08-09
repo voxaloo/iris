@@ -5,8 +5,6 @@ fedora xfce with chicago95, helium browser, and some flatpaks. built with bluebu
 ## variants
 - `iris` - full desktop (intel/amd)
 - `iris-nvidia` - full desktop (nvidia)
-- `iris-smol` - minimal (intel/amd)
-- `iris-smol-nvidia` - minimal (nvidia)
 
 ## build
 ```bash
