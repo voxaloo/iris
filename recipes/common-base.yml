@@ -11,12 +11,30 @@ modules:
         destination: /
 
   - type: dnf
+    repos:
+      copr:
+        - imput/helium
+    install:
+      packages:
+        - helium-bin
+
+  - type: dnf
     group-install:
       with-optional: true
       packages:
         - xfce-desktop-environment
     install:
       packages:
+        - xorg-x11-server-Xorg
+        - xorg-x11-drv-evdev
+        - xorg-x11-drv-libinput
+        - xorg-x11-drv-amdgpu
+        - xorg-x11-drv-ati
+        - xorg-x11-drv-intel
+        - xorg-x11-drv-nouveau
+        - mesa-dri-drivers
+        - mesa-va-drivers
+        - accountsservice
         - xfce4-whiskermenu-plugin
         - xfce4-panel-profiles
         - xfce4-pulseaudio-plugin
@@ -61,13 +79,9 @@ modules:
   - type: fonts
     fonts:
       nerd-fonts:
-        - JetBrainsMono
-        - FiraCode
+        - Terminus
         - Hack
         - NerdFontsSymbolsOnly
-      google-fonts:
-        - Roboto
-        - Inter
 
   - type: script
     scripts:
@@ -85,12 +99,10 @@ modules:
 
   - type: yafti
     custom-flatpaks:
-      - Helium: net.imput.helium
       - Flatseal: com.github.tchx84.Flatseal
       - Warehouse: io.github.flattool.Warehouse
       - MissionCenter: io.missioncenter.MissionCenter
       - VLC: org.videolan.VLC
-      - LibreOffice: org.libreoffice.LibreOffice
       - GIMP: org.gimp.GIMP
       - Inkscape: org.inkscape.Inkscape
       - OBS: com.obsproject.Studio
