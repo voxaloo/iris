@@ -79,6 +79,9 @@ modules:
         - lightdm.service
         - NetworkManager.service
         - bluetooth.service
+      masked:
+        - sddm.service
+        - gdm.service
 
   - type: yafti
     custom-flatpaks:

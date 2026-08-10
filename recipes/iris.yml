@@ -4,7 +4,7 @@ name: iris
 description: Iris without nvidia
 alt-tags:
   - latest
-base-image: ghcr.io/ublue-os/base-main
+base-image: ghcr.io/blue-build/base-images/fedora-base
 image-version: latest
 platforms:
   - linux/amd64

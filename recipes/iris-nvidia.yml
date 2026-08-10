@@ -4,24 +4,12 @@ name: iris-nvidia
 description: Iris with nvidia
 alt-tags:
   - latest
-base-image: ghcr.io/ublue-os/base-main
+base-image: ghcr.io/blue-build/base-images/fedora-base-nvidia-open
 image-version: latest
 platforms:
   - linux/amd64
 
 modules:
-  - type: akmods
-    base: main
-    install: []
-    nvidia-driver: nvidia-open
-
-  - type: kargs
-    arch: x86_64
-    kargs:
-      - nvidia-drm.modeset=1
-      - modprobe.blacklist=nouveau
-      - rd.driver.blacklist=nouveau
-
   - from-file: common-base.yml
   - from-file: common-flatpaks.yml
   - type: os-release

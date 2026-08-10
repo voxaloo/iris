@@ -4,3 +4,6 @@ cosign.private
 *.iso
 *.iso-CHECKSUM
 /.bluebuild-scripts_*
+/iris-*
+/iris
+/iris-nvidia*
